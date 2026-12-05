@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: userns-demo
+  namespace: intake
+spec:
+  hostUsers: false
+  containers:
+    - name: app
+      image: busybox:1.38
+      command: ["sleep", "infinity"]

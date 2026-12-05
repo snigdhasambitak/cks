@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: seccomp-audit
+  namespace: billing
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: worker-1
+  securityContext:
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profiles/seccomp-audit.json
+  containers:
+    - name: app
+      image: busybox:1.38
+      command: ["sh", "-c", "while true; do date > /tmp/now; sleep 5; done"]

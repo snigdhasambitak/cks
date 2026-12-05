@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sandboxed-parser
+  namespace: intake
+spec:
+  runtimeClassName: gvisor
+  containers:
+    - name: parser
+      image: busybox:1.38
+      command: ["sleep", "infinity"]

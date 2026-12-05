@@ -1,0 +1,26 @@
+- list: workload_pkg_managers
+  items: [apt, apt-get, dpkg, apk, yum, dnf, rpm, pip, pip3, npm]
+
+- list: workload_shells
+  items: [sh, bash, ash, dash, zsh]
+
+- rule: Package manager run in container
+  desc: A package manager ran inside a container. Images are built once, so this means drift or an attacker installing tools.
+  condition: spawned_process and container and proc.name in (workload_pkg_managers)
+  output: "Package manager in container (command=%proc.cmdline user=%user.name container_id=%container.id image=%container.image.repository pod=%k8s.pod.name ns=%k8s.ns.name)"
+  priority: WARNING
+  tags: [container, mitre_persistence]
+
+- rule: Interactive shell in container
+  desc: A shell with a terminal attached started inside a container.
+  condition: spawned_process and container and proc.name in (workload_shells) and proc.tty != 0
+  output: "Shell in container (command=%proc.cmdline user=%user.name container_id=%container.id pod=%k8s.pod.name ns=%k8s.ns.name)"
+  priority: NOTICE
+  tags: [container, shell, mitre_execution]
+
+- rule: Write below etc in container
+  desc: A process inside a container opened a file under /etc for writing.
+  condition: open_write and container and fd.name startswith /etc/
+  output: "Write below /etc in container (file=%fd.name command=%proc.cmdline container_id=%container.id pod=%k8s.pod.name ns=%k8s.ns.name)"
+  priority: ERROR
+  tags: [container, filesystem, mitre_persistence]

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-legacy
+  namespace: checkout
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart-legacy
+  template:
+    metadata:
+      labels:
+        app: cart-legacy
+    spec:
+      hostPID: true
+      containers:
+        - name: cart
+          image: nginx:1.31
+          securityContext:
+            privileged: true

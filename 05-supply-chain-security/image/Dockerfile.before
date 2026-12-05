@@ -1,0 +1,7 @@
+FROM golang:1.26
+WORKDIR /src
+COPY . .
+RUN apt-get update && apt-get install -y curl vim netcat-openbsd
+RUN go build -o /usr/local/bin/stock-api ./cmd/stock-api
+EXPOSE 8080
+CMD ["stock-api"]

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: seccomp-no-chmod
+  namespace: billing
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: worker-1
+  securityContext:
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profiles/seccomp-deny-chmod.json
+  containers:
+    - name: app
+      image: busybox:1.38
+      command: ["sleep", "infinity"]

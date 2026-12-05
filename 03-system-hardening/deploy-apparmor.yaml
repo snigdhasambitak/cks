@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice-renderer
+  namespace: billing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: invoice-renderer
+  template:
+    metadata:
+      labels:
+        app: invoice-renderer
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: worker-1
+      containers:
+        - name: renderer
+          image: busybox:1.38
+          command: ["sh", "-c", "touch /tmp/ok && sleep infinity"]
+          securityContext:
+            appArmorProfile:
+              type: Localhost
+              localhostProfile: k8s-deny-write

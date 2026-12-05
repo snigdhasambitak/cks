@@ -1,0 +1,14 @@
+#include <tunables/global>
+
+profile k8s-deny-write flags=(attach_disconnected) {
+  #include <abstractions/base>
+
+  file,
+
+  deny /bin/** w,
+  deny /etc/** w,
+  deny /lib/** w,
+  deny /root/** w,
+  deny /sbin/** w,
+  deny /usr/** w,
+}
